@@ -1,0 +1,802 @@
+Last login: Tue Jun  2 22:16:48 on ttys004
+eemawillis@Eemas-MacBook-Air ~ % cd odysseus
+eemawillis@Eemas-MacBook-Air odysseus % python3 -m venv venv
+eemawillis@Eemas-MacBook-Air odysseus % source venv/bin/activate
+(venv) eemawillis@Eemas-MacBook-Air odysseus % pip install -r requirements.txt
+Requirement already satisfied: fastapi in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 1)) (0.136.3)
+Requirement already satisfied: uvicorn in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 2)) (0.48.0)
+Requirement already satisfied: python-multipart in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 3)) (0.0.30)
+Requirement already satisfied: python-dotenv in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 4)) (1.2.2)
+Requirement already satisfied: httpx in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 5)) (0.28.1)
+Requirement already satisfied: pydantic>=2.0 in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 6)) (2.13.4)
+Requirement already satisfied: pydantic-settings>=2.0 in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 7)) (2.14.1)
+Requirement already satisfied: SQLAlchemy in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 8)) (2.0.50)
+Requirement already satisfied: pypdf in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 9)) (6.12.2)
+Requirement already satisfied: beautifulsoup4 in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 10)) (4.14.3)
+Requirement already satisfied: charset-normalizer in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 11)) (3.4.7)
+Requirement already satisfied: numpy in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 12)) (2.4.6)
+Requirement already satisfied: chromadb-client in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 18)) (1.5.9)
+Requirement already satisfied: fastembed in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 19)) (0.8.0)
+Requirement already satisfied: youtube-transcript-api in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 20)) (1.2.4)
+Requirement already satisfied: markdown in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 23)) (3.10.2)
+Requirement already satisfied: icalendar in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 25)) (7.1.2)
+Requirement already satisfied: python-dateutil in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 29)) (2.9.0.post0)
+Requirement already satisfied: caldav in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 33)) (3.2.1)
+Requirement already satisfied: cryptography in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 34)) (48.0.0)
+Requirement already satisfied: bcrypt in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 35)) (5.0.0)
+Requirement already satisfied: mcp in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 36)) (1.27.2)
+Requirement already satisfied: pyotp in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 37)) (2.9.0)
+Requirement already satisfied: croniter in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 39)) (6.2.2)
+Requirement already satisfied: pytest in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 40)) (9.0.3)
+Requirement already satisfied: pytest-asyncio in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 41)) (1.4.0)
+Requirement already satisfied: qrcode[pil] in ./venv/lib/python3.14/site-packages (from -r requirements.txt (line 38)) (8.2)
+Requirement already satisfied: starlette>=0.46.0 in ./venv/lib/python3.14/site-packages (from fastapi->-r requirements.txt (line 1)) (1.2.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./venv/lib/python3.14/site-packages (from fastapi->-r requirements.txt (line 1)) (4.15.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./venv/lib/python3.14/site-packages (from fastapi->-r requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./venv/lib/python3.14/site-packages (from fastapi->-r requirements.txt (line 1)) (0.0.4)
+Requirement already satisfied: click>=7.0 in ./venv/lib/python3.14/site-packages (from uvicorn->-r requirements.txt (line 2)) (8.4.1)
+Requirement already satisfied: h11>=0.8 in ./venv/lib/python3.14/site-packages (from uvicorn->-r requirements.txt (line 2)) (0.16.0)
+Requirement already satisfied: anyio in ./venv/lib/python3.14/site-packages (from httpx->-r requirements.txt (line 5)) (4.13.0)
+Requirement already satisfied: certifi in ./venv/lib/python3.14/site-packages (from httpx->-r requirements.txt (line 5)) (2026.5.20)
+Requirement already satisfied: httpcore==1.* in ./venv/lib/python3.14/site-packages (from httpx->-r requirements.txt (line 5)) (1.0.9)
+Requirement already satisfied: idna in ./venv/lib/python3.14/site-packages (from httpx->-r requirements.txt (line 5)) (3.18)
+Requirement already satisfied: annotated-types>=0.6.0 in ./venv/lib/python3.14/site-packages (from pydantic>=2.0->-r requirements.txt (line 6)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.46.4 in ./venv/lib/python3.14/site-packages (from pydantic>=2.0->-r requirements.txt (line 6)) (2.46.4)
+Requirement already satisfied: soupsieve>=1.6.1 in ./venv/lib/python3.14/site-packages (from beautifulsoup4->-r requirements.txt (line 10)) (2.8.4)
+Requirement already satisfied: opentelemetry-api>=1.2.0 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (1.42.1)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-grpc>=1.2.0 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (1.42.1)
+Requirement already satisfied: opentelemetry-sdk>=1.2.0 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (1.42.1)
+Requirement already satisfied: overrides>=7.3.1 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (7.7.0)
+Requirement already satisfied: tenacity>=8.2.3 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (9.1.4)
+Requirement already satisfied: PyYAML>=6.0.0 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (6.0.3)
+Requirement already satisfied: orjson>=3.9.12 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (3.11.9)
+Requirement already satisfied: jsonschema>=4.19.0 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (4.26.0)
+Requirement already satisfied: pybase64>=1.4.1 in ./venv/lib/python3.14/site-packages (from chromadb-client->-r requirements.txt (line 18)) (1.4.3)
+Requirement already satisfied: huggingface-hub<2.0,>=0.20 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (1.17.0)
+Requirement already satisfied: loguru<0.8.0,>=0.7.2 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (0.7.3)
+Requirement already satisfied: mmh3<6.0.0,>=4.1.0 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (5.2.1)
+Requirement already satisfied: onnxruntime>=1.24.2 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (1.26.0)
+Requirement already satisfied: pillow<13.0,>=12.0.0 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (12.2.0)
+Requirement already satisfied: py-rust-stemmers<0.2.0,>=0.1.0 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (0.1.8)
+Requirement already satisfied: requests<3.0,>=2.31 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (2.34.2)
+Requirement already satisfied: tokenizers<1.0,>=0.15 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (0.23.1)
+Requirement already satisfied: tqdm<5.0,>=4.66 in ./venv/lib/python3.14/site-packages (from fastembed->-r requirements.txt (line 19)) (4.67.3)
+Requirement already satisfied: filelock>=3.10.0 in ./venv/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (3.29.0)
+Requirement already satisfied: fsspec>=2023.5.0 in ./venv/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (2026.4.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.4.3 in ./venv/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (1.5.0)
+Requirement already satisfied: packaging>=20.9 in ./venv/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (26.2)
+Requirement already satisfied: typer<0.26.0,>=0.20.0 in ./venv/lib/python3.14/site-packages (from huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (0.25.1)
+Requirement already satisfied: urllib3<3,>=1.26 in ./venv/lib/python3.14/site-packages (from requests<3.0,>=2.31->fastembed->-r requirements.txt (line 19)) (2.7.0)
+Requirement already satisfied: shellingham>=1.3.0 in ./venv/lib/python3.14/site-packages (from typer<0.26.0,>=0.20.0->huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in ./venv/lib/python3.14/site-packages (from typer<0.26.0,>=0.20.0->huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (15.0.0)
+Requirement already satisfied: defusedxml<0.8.0,>=0.7.1 in ./venv/lib/python3.14/site-packages (from youtube-transcript-api->-r requirements.txt (line 20)) (0.7.1)
+Requirement already satisfied: tzdata>=2025.3 in ./venv/lib/python3.14/site-packages (from icalendar->-r requirements.txt (line 25)) (2026.2)
+Requirement already satisfied: six>=1.5 in ./venv/lib/python3.14/site-packages (from python-dateutil->-r requirements.txt (line 29)) (1.17.0)
+Requirement already satisfied: dnspython in ./venv/lib/python3.14/site-packages (from caldav->-r requirements.txt (line 33)) (2.8.0)
+Requirement already satisfied: icalendar-searcher<2,>=1.0.5 in ./venv/lib/python3.14/site-packages (from caldav->-r requirements.txt (line 33)) (1.0.6)
+Requirement already satisfied: lxml in ./venv/lib/python3.14/site-packages (from caldav->-r requirements.txt (line 33)) (6.1.1)
+Requirement already satisfied: niquests in ./venv/lib/python3.14/site-packages (from caldav->-r requirements.txt (line 33)) (3.19.0)
+Requirement already satisfied: recurring-ical-events>=2.0.0 in ./venv/lib/python3.14/site-packages (from caldav->-r requirements.txt (line 33)) (3.8.2)
+Requirement already satisfied: cffi>=2.0.0 in ./venv/lib/python3.14/site-packages (from cryptography->-r requirements.txt (line 34)) (2.0.0)
+Requirement already satisfied: httpx-sse>=0.4 in ./venv/lib/python3.14/site-packages (from mcp->-r requirements.txt (line 36)) (0.4.3)
+Requirement already satisfied: pyjwt>=2.10.1 in ./venv/lib/python3.14/site-packages (from pyjwt[crypto]>=2.10.1->mcp->-r requirements.txt (line 36)) (2.13.0)
+Requirement already satisfied: sse-starlette>=1.6.1 in ./venv/lib/python3.14/site-packages (from mcp->-r requirements.txt (line 36)) (3.4.4)
+Requirement already satisfied: iniconfig>=1.0.1 in ./venv/lib/python3.14/site-packages (from pytest->-r requirements.txt (line 40)) (2.3.0)
+Requirement already satisfied: pluggy<2,>=1.5 in ./venv/lib/python3.14/site-packages (from pytest->-r requirements.txt (line 40)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in ./venv/lib/python3.14/site-packages (from pytest->-r requirements.txt (line 40)) (2.20.0)
+Requirement already satisfied: pycparser in ./venv/lib/python3.14/site-packages (from cffi>=2.0.0->cryptography->-r requirements.txt (line 34)) (3.0)
+Requirement already satisfied: attrs>=22.2.0 in ./venv/lib/python3.14/site-packages (from jsonschema>=4.19.0->chromadb-client->-r requirements.txt (line 18)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./venv/lib/python3.14/site-packages (from jsonschema>=4.19.0->chromadb-client->-r requirements.txt (line 18)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./venv/lib/python3.14/site-packages (from jsonschema>=4.19.0->chromadb-client->-r requirements.txt (line 18)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./venv/lib/python3.14/site-packages (from jsonschema>=4.19.0->chromadb-client->-r requirements.txt (line 18)) (2026.5.1)
+Requirement already satisfied: flatbuffers in ./venv/lib/python3.14/site-packages (from onnxruntime>=1.24.2->fastembed->-r requirements.txt (line 19)) (25.12.19)
+Requirement already satisfied: protobuf in ./venv/lib/python3.14/site-packages (from onnxruntime>=1.24.2->fastembed->-r requirements.txt (line 19)) (6.33.6)
+Requirement already satisfied: googleapis-common-protos~=1.57 in ./venv/lib/python3.14/site-packages (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb-client->-r requirements.txt (line 18)) (1.75.0)
+Requirement already satisfied: grpcio<2.0.0,>=1.75.1 in ./venv/lib/python3.14/site-packages (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb-client->-r requirements.txt (line 18)) (1.81.0)
+Requirement already satisfied: opentelemetry-exporter-otlp-proto-common==1.42.1 in ./venv/lib/python3.14/site-packages (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb-client->-r requirements.txt (line 18)) (1.42.1)
+Requirement already satisfied: opentelemetry-proto==1.42.1 in ./venv/lib/python3.14/site-packages (from opentelemetry-exporter-otlp-proto-grpc>=1.2.0->chromadb-client->-r requirements.txt (line 18)) (1.42.1)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.63b1 in ./venv/lib/python3.14/site-packages (from opentelemetry-sdk>=1.2.0->chromadb-client->-r requirements.txt (line 18)) (0.63b1)
+Requirement already satisfied: x-wr-timezone<3.0.0,>=1.0.0 in ./venv/lib/python3.14/site-packages (from recurring-ical-events>=2.0.0->caldav->-r requirements.txt (line 33)) (2.0.1)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./venv/lib/python3.14/site-packages (from rich>=13.8.0->typer<0.26.0,>=0.20.0->huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (4.2.0)
+Requirement already satisfied: mdurl~=0.1 in ./venv/lib/python3.14/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<0.26.0,>=0.20.0->huggingface-hub<2.0,>=0.20->fastembed->-r requirements.txt (line 19)) (0.1.2)
+Requirement already satisfied: urllib3-future<3,>=2.13.903 in ./venv/lib/python3.14/site-packages (from niquests->caldav->-r requirements.txt (line 33)) (2.21.902)
+Requirement already satisfied: wassima<3,>=1.0.1 in ./venv/lib/python3.14/site-packages (from niquests->caldav->-r requirements.txt (line 33)) (2.1.0)
+Requirement already satisfied: jh2<6.0.0,>=5.0.3 in ./venv/lib/python3.14/site-packages (from urllib3-future<3,>=2.13.903->niquests->caldav->-r requirements.txt (line 33)) (5.0.13)
+Requirement already satisfied: qh3<2.0.0,>=1.5.4 in ./venv/lib/python3.14/site-packages (from urllib3-future<3,>=2.13.903->niquests->caldav->-r requirements.txt (line 33)) (1.9.1)
+
+[notice] A new release of pip is available: 26.1.1 -> 26.1.2
+[notice] To update, run: pip install --upgrade pip
+(venv) eemawillis@Eemas-MacBook-Air odysseus % python setup.py
+
+=== Odysseus Setup ===
+
+1. Creating directories...
+  [ok] data/
+  [ok] data/uploads/
+  [ok] data/personal_docs/
+  [ok] data/personal_uploads/
+  [ok] data/tts_cache/
+  [ok] data/generated_images/
+  [ok] data/deep_research/
+  [ok] data/chroma/
+  [ok] data/rag/
+  [ok] data/memory_vectors/
+  [ok] logs/
+
+2. Environment file...
+  [skip] .env already exists
+
+3. Checking dependencies...
+  [ok] All core dependencies installed
+  [ok] tmux installed
+
+4. Initializing database...
+  [ok] Database initialized
+
+5. Creating initial admin...
+  [skip] auth.json already exists
+
+=== Setup complete ===
+
+Start the server with:
+  python -m uvicorn app:app --host 127.0.0.1 --port 7000
+
+Then open http://localhost:7000
+Login with your existing admin credentials.
+
+(venv) eemawillis@Eemas-MacBook-Air odysseus % admin credintials
+zsh: command not found: admin
+(venv) eemawillis@Eemas-MacBook-Air odysseus % uvicorn app:app --host 0.0.0.0 --port 8000
+2026-06-02 22:23:25,671 - core.auth - INFO - Auth config loaded
+2026-06-02 22:23:25,671 - app - INFO - Auth middleware enabled (AUTH_ENABLED=true)
+2026-06-02 22:23:25,984 - services.youtube.youtube_handler - INFO - YouTube transcript API available
+2026-06-02 22:23:26,075 - httpx - INFO - HTTP Request: POST http://localhost:11434/v1/embeddings "HTTP/1.1 404 Not Found"
+2026-06-02 22:23:26,075 - src.embeddings - WARNING - HTTP embedding API unavailable (Client error '404 Not Found' for url 'http://localhost:11434/v1/embeddings'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404); using local FastEmbed for the rest of this process
+2026-06-02 22:23:26,518 - src.embeddings - INFO - FastEmbed loaded model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:26,542 - src.embeddings - INFO - Embedding dimension: 384 (model=sentence-transformers/all-MiniLM-L6-v2)
+2026-06-02 22:23:26,542 - src.embeddings - INFO - Using local FastEmbed: model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:26,542 - src.rag_vector - INFO - Embedding: local://fastembed model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:26,999 - src.rag_vector - ERROR - VectorRAG init failed: ChromaDB is not reachable at localhost:8100. Start the ChromaDB service (e.g. `docker compose up chromadb`) or set CHROMADB_HOST / CHROMADB_PORT to point at a running instance.
+2026-06-02 22:23:26,999 - src.rag_singleton - WARNING - VectorRAG created but not healthy, will retry later
+2026-06-02 22:23:27,002 - app - INFO - Vector document RAG not available at startup (ChromaDB may not be reachable yet — routes will retry lazily)
+2026-06-02 22:23:27,051 - core.session_manager - INFO - Loaded 0 session(s) (metadata only)
+2026-06-02 22:23:27,052 - src.upload_handler - WARNING - python-magic not available, falling back to basic detection
+2026-06-02 22:23:27,052 - src.personal_docs - INFO - Refreshed index: 0 documents from 1 directories
+2026-06-02 22:23:27,136 - src.embeddings - INFO - FastEmbed loaded model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:27,153 - src.embeddings - INFO - Embedding dimension: 384 (model=sentence-transformers/all-MiniLM-L6-v2)
+2026-06-02 22:23:27,153 - src.embeddings - INFO - Using local FastEmbed: model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:27,153 - src.memory_vector - INFO - MemoryVectorStore using embeddings: local://fastembed
+2026-06-02 22:23:27,154 - src.memory_vector - ERROR - MemoryVectorStore init failed: ChromaDB is not reachable at localhost:8100. Start the ChromaDB service (e.g. `docker compose up chromadb`) or set CHROMADB_HOST / CHROMADB_PORT to point at a running instance.
+2026-06-02 22:23:27,154 - src.app_initializer - WARNING - MemoryVectorStore DEGRADED: ChromaDB vector memory unavailable
+2026-06-02 22:23:27,156 - src.research_handler - INFO - Legacy research_engine.py not found — DeepResearcher only
+2026-06-02 22:23:27,159 - app - INFO - TTS service initialized (provider managed via admin settings)
+2026-06-02 22:23:27,359 - app - INFO - STT service initialized (provider managed via settings)
+2026-06-02 22:23:27,516 - app - INFO - MCP routes initialized
+2026-06-02 22:23:27,517 - app - INFO - AI interaction tools initialized (session, memory, RAG, UI control)
+2026-06-02 22:23:27,526 - app - INFO - Webhook & API token routes initialized
+INFO:     Started server process [5785]
+INFO:     Waiting for application startup.
+2026-06-02 22:23:27,632 - app - INFO - Application starting up...
+2026-06-02 22:23:27,634 - src.bg_monitor - INFO - Background-job monitor started (poll 5s)
+2026-06-02 22:23:27,648 - src.task_scheduler - INFO - Task scheduler started (concurrency cap: 1)
+2026-06-02 22:23:27,649 - app - INFO - Application startup complete
+2026-06-02 22:23:27,650 - src.builtin_mcp - INFO - NPX binary resolved to: npx
+INFO:     Application startup complete.
+2026-06-02 22:23:27,734 - src.embeddings - INFO - FastEmbed loaded model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:27,779 - src.embeddings - INFO - Embedding dimension: 384 (model=sentence-transformers/all-MiniLM-L6-v2)
+2026-06-02 22:23:27,785 - src.embeddings - INFO - Using local FastEmbed: model=sentence-transformers/all-MiniLM-L6-v2
+2026-06-02 22:23:27,826 - src.tool_index - WARNING - ToolIndex init failed (will retry in 30.0s): ChromaDB is not reachable at localhost:8100. Start the ChromaDB service (e.g. `docker compose up chromadb`) or set CHROMADB_HOST / CHROMADB_PORT to point at a running instance.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-06-02 22:23:28,578 - src.mcp_manager - INFO - MCP server connected: Built-in: Memory (memory) - 1 tools via stdio
+2026-06-02 22:23:28,578 - src.builtin_mcp - INFO - Built-in MCP server registered: Built-in: Memory
+2026-06-02 22:23:28,578 - src.mcp_manager - INFO - MCP server connected: Built-in: RAG (rag) - 1 tools via stdio
+2026-06-02 22:23:28,578 - src.builtin_mcp - INFO - Built-in MCP server registered: Built-in: RAG
+2026-06-02 22:23:28,578 - src.mcp_manager - INFO - MCP server connected: Built-in: Image Generation (image_gen) - 1 tools via stdio
+2026-06-02 22:23:28,578 - src.builtin_mcp - INFO - Built-in MCP server registered: Built-in: Image Generation
+2026-06-02 22:23:28,601 - src.mcp_manager - INFO - MCP server connected: Built-in: Email (email) - 11 tools via stdio
+2026-06-02 22:23:28,601 - src.builtin_mcp - INFO - Built-in MCP server registered: Built-in: Email
+2026-06-02 22:23:30,927 - src.builtin_mcp - WARNING - Built-in: Browser is not available.
+  Reason: npm package '@playwright/mcp@latest' is not installed in the npx cache.
+  Impact: tools provided by this MCP server will be unavailable.
+  Fix:    npx -y @playwright/mcp@latest --version
+          (run once, then restart Odysseus)
+  Notes:  this server is optional; see README.md 'Built-in MCP servers' for details.
+python -m uvicorn app:app --host 127.0.0.1 --port 7000
+INFO:     127.0.0.1:50053 - "GET / HTTP/1.1" 302 Found
+INFO:     127.0.0.1:50053 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50053 - "GET /api/version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50053 - "GET /static/fonts/FiraCode-Regular.woff2 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50055 - "GET /static/fonts/FiraCode-SemiBold.woff2 HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50057 - "GET /static/js/theme.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50057 - "GET /api/auth/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50055 - "GET /static/js/storage.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50053 - "GET /static/js/ui.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50061 - "GET /static/js/colorPicker.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50062 - "GET /static/js/color/hex.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50063 - "GET /static/js/windowDrag.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50057 - "GET /static/js/tileManager.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50057 - "GET /favicon.ico HTTP/1.1" 302 Found
+INFO:     127.0.0.1:50057 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50053 - "GET /static/js/modalSnap.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50061 - "GET /static/js/escMenuStack.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50062 - "GET /static/js/spinner.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50063 - "GET /static/js/modalManager.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50055 - "GET /static/js/windowResize.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50055 - "GET /api/prefs/theme HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50055 - "GET /api/prefs/custom-themes HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50075 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/auth/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/lib/highlight.min.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/chat.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/sessions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/markdown.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/ui.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50085 - "GET /static/js/dragSort.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/storage.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50084 - "GET /static/js/memory.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/skills.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/tourHints.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/tourAutoplay.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/voiceRecorder.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/fileHandler.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/models.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/rag.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/presets.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/search.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/tts-ai.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/document.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/gallery.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/chatRenderer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/codeRunner.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/spinner.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50085 - "GET /static/js/chatStream.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/chat.js?v=20260520m HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/cookbook.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/search-chat.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/compare/index.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/censor.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/settings.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/admin.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/theme.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50084 - "GET /static/js/init.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/assistant.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/a11y.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/markdown/tableRow.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/providers.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/emojiPicker.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/modelSort.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/slashCommands.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/modelPicker.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/galleryEditor.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/documentLibrary.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/signature.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/langIcons.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/modalManager.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50078 - "GET /static/js/windowDrag.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50079 - "GET /static/js/escMenuStack.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50085 - "GET /static/js/tileManager.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50081 - "GET /static/js/emailInbox.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/researchSynapse.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/cookbook-hwfit.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/cookbookRunning.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/cookbook-diagnosis.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/cookbookDownload.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/compare/state.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/cookbookServe.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/compare/icons.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/compare/models.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/compare/selector.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/compare/probe.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/compare/stream.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/compare/panes.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/compare/vote.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/compare/scoreboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/tasks.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/calendar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/notes.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/keyboard-shortcuts.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/research/panel.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/group.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/sidebar-layout.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/colorPicker.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50078 - "GET /static/js/section-management.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/color/hex.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50075 - "GET /static/js/modalSnap.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50081 - "GET /static/js/platform.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/canvas-coords.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/checkerboard.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/mask-utils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/tools/lasso-mask.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/tools/flood-fill.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/fx/histogram.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/fx/pixel-pass.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/layer-helpers.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/fx/filter-string.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/snap.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/harmonize-masks.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/filters/blur.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/filters/edge-feather.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/composite-helpers.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/build/topbar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/build/toolbar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/build/controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/build/transform-popup.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/build/popups.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/tools/move.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/tools/crop.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/tools/lasso.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/state.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/tools/wand.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/tools/clone.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/tools/transform-drag.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/tools/stroke.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/tools/transform-handles.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/layer-panel.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/canvas-transforms.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/ai-tool-runner.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/stroke-pipeline.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/fx/adj-popup.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/history-panel.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/tools/transform-session.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/canvas-events.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/build/right-panel.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/shortcuts-popover.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/slider-ux.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/keyboard-shortcuts.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/clipboard-and-drop.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/ai-models.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/ai-inpaint.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/ai-tools-misc.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/ai-rembg.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/wire-import.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/stroke-tool-sliders.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/editor/wire-merge-buttons.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/editor/wire-selection-controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/editor/wire-inpaint-controls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/editor/wire-topbar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/editor/wire-topbar-overflow.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/editor/wire-topbar-menus.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/emailLibrary.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/windowResize.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:50084 - "GET /static/js/emailLibrary/replyRecipients.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/calendar/utils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/util/ordinal.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/research/jobs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/sw.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50090 - "GET /static/manifest.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/prefs/theme HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/cookbook/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/storage.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/emailLibrary/utils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/emailLibrary/signatureFold.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/emailLibrary/state.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /api/prefs/custom-themes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/tts/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/cookbook/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/ui.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/markdown.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/fonts/custom HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/dragSort.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/calendar/calendars HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/sessions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/default-chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/auth/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /api/presets/templates HTTP/1.1" 200 OK
+2026-06-02 22:25:44,982 - routes.email_pollers - INFO - Started scheduled email poller
+2026-06-02 22:25:44,993 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:25:44,993 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:25:44,996 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50085 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/slashAutocomplete.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/stt/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/auth/features HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /api/memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/default-chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/auth/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/memory.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /api/skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /static/js/skills.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/tourHints.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /api/cookbook/tasks/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/fileHandler.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/voiceRecorder.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/models.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/rag.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/js/presets.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "POST /api/calendar/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /api/calendar/events?start=2026-06-01&end=2026-07-13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/spinner.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /static/js/search.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/tts-ai.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/prefs/memory_enabled HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /api/default-chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /api/skills/audit-all/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "GET /api/prefs/skills_enabled HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /static/icon-192.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50078 - "GET /static/js/gallery.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/chatRenderer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/document.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/chatStream.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/codeRunner.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/chat.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/cookbook.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/search-chat.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/compare/index.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/theme.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/censor.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/settings.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/admin.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/init.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/slashCommands.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/emailInbox.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/emailLibrary/utils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/emailLibrary/signatureFold.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/emailLibrary/state.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/notes.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/tasks.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/calendar.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs/auto_memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/calendar/utils.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs/auto_skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/calendar/reminders.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/group.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs/auto_approve_skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/js/keyboard-shortcuts.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs/skill_min_confidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50078 - "GET /static/js/sidebar-layout.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50085 - "GET /static/js/section-management.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /api/prefs/skill_max_injected HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /static/lib/highlight.min.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/memory_enabled HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/skills_enabled HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/auto_memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/auto_skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/auto_approve_skills HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/skill_min_confidence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/prefs/skill_max_injected HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "GET /api/email/accounts HTTP/1.1" 200 OK
+2026-06-02 22:25:47,991 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:25:47,991 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:25:47,992 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50079 - "GET /api/email/list?folder=INBOX&limit=100&offset=0&filter=all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50097 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50097 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50099 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50099 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50101 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50103 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50103 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50107 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50107 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50110 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50115 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:26:45,702 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:26:45,702 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50114 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:26:45,704 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50112 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50115 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50119 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50119 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/auth/settings HTTP/1.1" 200 OK
+2026-06-02 22:27:08,245 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:27:08,245 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50131 - "GET /api/auth/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /api/auth/2fa/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50126 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/email/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/auth/integrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50131 - "GET /api/calendar/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /api/contacts/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50126 - "GET /api/contacts/list HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/email/accounts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/mcp/servers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/vault/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50131 - "GET /api/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50126 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/auth/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /api/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50131 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50131 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /static/fonts/Inter-Medium.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50131 - "GET /static/fonts/Inter-SemiBold.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /static/fonts/Inter-Regular.woff2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/contacts/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50126 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/email/accounts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50128 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/email/style HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50124 - "GET /api/auth/integrations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50132 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/auth/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50134 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50139 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50141 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50141 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50144 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50144 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50148 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50152 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:27:45,694 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:27:45,694 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50151 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:27:45,696 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50149 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50152 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50156 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50156 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50158 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50158 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50160 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50162 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50162 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50165 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50165 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50168 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50173 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:28:45,700 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:28:45,700 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50172 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:28:45,702 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50170 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50172 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50177 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50177 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/default-chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50181 - "GET /api/model-endpoints/probe-local HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50183 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50183 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50185 - "GET /api/runtime HTTP/1.1" 200 OK
+2026-06-02 22:29:44,131 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:29:44,155 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-06-02 22:29:44,179 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50185 - "POST /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50185 - "GET /api/models HTTP/1.1" 200 OK
+2026-06-02 22:29:44,228 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:29:44,228 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50191 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+2026-06-02 22:29:44,261 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-06-02 22:29:44,263 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50191 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50191 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:29:44,961 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:29:44,961 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50185 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50197 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:29:44,963 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50191 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50197 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50201 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50201 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+2026-06-02 22:29:58,124 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:29:58,124 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:29:58,162 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-06-02 22:29:58,162 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50201 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50203 - "GET /api/model-endpoints/probe-local HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50210 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50210 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50212 - "PATCH /api/model-endpoints/8ff5836e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50212 - "GET /api/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50214 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50214 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50214 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50214 - "PATCH /api/model-endpoints/8ff5836e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50214 - "GET /api/models HTTP/1.1" 200 OK
+2026-06-02 22:30:15,718 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:30:15,719 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50212 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+2026-06-02 22:30:15,754 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-06-02 22:30:15,756 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:50212 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50220 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50220 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50223 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50223 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50225 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50227 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50225 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:30:44,957 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:30:44,957 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50229 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:30:44,958 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50227 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50229 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+2026-06-02 22:30:48,502 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+2026-06-02 22:30:48,503 - routes.model_routes - WARNING - Failed to probe https://api.openai.com/v1/models with API key: HTTP 401
+2026-06-02 22:30:48,649 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+2026-06-02 22:30:48,654 - src.secret_storage - INFO - Generated new app key at /Users/eemawillis/odysseus/data/.app_key
+INFO:     127.0.0.1:50229 - "POST /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50229 - "GET /api/models HTTP/1.1" 200 OK
+2026-06-02 22:30:48,748 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:30:48,814 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+2026-06-02 22:30:48,814 - routes.model_routes - WARNING - Failed to probe https://api.openai.com/v1/models with API key: HTTP 401
+2026-06-02 22:30:48,848 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:     127.0.0.1:50227 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+2026-06-02 22:30:48,878 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:30:49,000 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:     127.0.0.1:50227 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50240 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50240 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+2026-06-02 22:30:57,967 - src.model_discovery - INFO - Scanning 2 hosts for models: ['localhost', 'host.docker.internal']
+INFO:     127.0.0.1:50244 - "GET /v1/models HTTP/1.1" 302 Found
+2026-06-02 22:31:00,245 - httpx - INFO - HTTP Request: GET http://localhost:8000/v1/models "HTTP/1.1 302 Found"
+2026-06-02 22:31:00,258 - httpx - INFO - HTTP Request: GET http://localhost:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:31:00,284 - src.model_discovery - INFO - Discovered 0 model endpoints across 2 hosts
+INFO:     127.0.0.1:50240 - "GET /api/discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50288 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50288 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50290 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50297 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50297 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50300 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50300 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50303 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:31:45,696 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:31:45,696 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50308 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:31:45,700 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50307 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50312 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50312 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50314 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50314 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50317 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50318 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50317 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50326 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50328 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50331 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:33:21,722 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:33:21,722 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50331 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+2026-06-02 22:33:21,723 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50330 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50341 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50343 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:34:21,689 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:34:21,689 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50345 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:34:21,691 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50344 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50343 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+
+INFO:     127.0.0.1:50357 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50358 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:35:21,694 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:35:21,695 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50361 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:35:21,697 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50360 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50358 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50376 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50380 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50382 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:36:21,695 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:36:21,696 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50385 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:36:21,698 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50380 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50384 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50393 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50395 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:37:21,681 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:37:21,682 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50398 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:37:21,685 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50395 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50397 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50421 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50422 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:38:21,697 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:38:21,697 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50425 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:38:21,701 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50422 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50424 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50434 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50436 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:39:21,684 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:39:21,684 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50439 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:39:21,685 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50434 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50438 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50449 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50451 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:39:48,702 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:39:48,702 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50454 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+2026-06-02 22:39:48,703 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50449 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50453 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50453 - "GET /api/runtime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50453 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50453 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50458 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50458 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50458 - "GET /api/runtime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50458 - "POST /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50458 - "GET /api/models HTTP/1.1" 200 OK
+2026-06-02 22:40:13,853 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:40:13,853 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:40:13,887 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/api/tags "HTTP/1.1 200 OK"
+2026-06-02 22:40:13,959 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+2026-06-02 22:40:13,959 - routes.model_routes - WARNING - Failed to probe https://api.openai.com/v1/models with API key: HTTP 401
+2026-06-02 22:40:14,005 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:     127.0.0.1:50461 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+2026-06-02 22:40:14,037 - httpx - INFO - HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+2026-06-02 22:40:14,129 - httpx - INFO - HTTP Request: GET https://api.openai.com/v1/models "HTTP/1.1 401 Unauthorized"
+INFO:     127.0.0.1:50461 - "GET /api/model-endpoints HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50461 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50470 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50470 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50480 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50480 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50505 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+2026-06-02 22:40:45,683 - routes.email_helpers - WARNING - SMTP not configured — add an Email Account in Settings or set env vars
+2026-06-02 22:40:45,684 - routes.email_helpers - WARNING - IMAP not configured — add an Email Account in Settings or set env vars
+INFO:     127.0.0.1:50512 - "GET /api/research/active HTTP/1.1" 200 OK
+2026-06-02 22:40:45,685 - routes.email_routes - ERROR - Failed to list emails: [Errno 61] Connection refused
+INFO:     127.0.0.1:50511 - "GET /api/email/urgency-state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50507 - "GET /api/notes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50509 - "GET /api/email/list?folder=INBOX&limit=50&filter=unread HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50507 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50516 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50516 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50518 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50518 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50521 - "GET /api/tasks/notifications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50523 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50523 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50526 - "GET /api/research/active HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50526 - "GET /api/research/library?sort=recent&limit=20 HTTP/1.1" 200 OK
+
